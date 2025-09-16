@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Forms, Navigation, and Tables</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Responsive Banner Image (avater.png) -->
+    <div class="container-fluid p-0 mb-4">
+        
+        <div class="w-100 d-flex justify-content-center mt-3">
+            <img src="avater/avater.png" class="img-fluid rounded-circle border border-2 mt-5 mb-5" style="width:120px;height:120px;object-fit:cover;" alt="User Avatar">
+        </div>
+        <div class="w-100 d-flex justify-content-center gap-3 mt-3">
+            <button class="btn btn-primary">Always Visible</button>
+            <button class="btn btn-secondary d-none d-md-block">Hidden on Small Screens</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">User Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form -->
+    <div class="container mt-5 pt-5">
+        <h2 class="text-center text-primary">Register User</h2>
+        <form class="border p-4 shadow-sm bg-light needs-validation" id="registerForm" novalidate>
+            <input type="text" class="form-control mb-3" placeholder="Full Name" name="fullname">
+            <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Email" name="email" required>
+                <div class="invalid-feedback">Email is required.</div>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" placeholder="Password" name="password" required>
+                <div class="invalid-feedback">Password is required.</div>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Register</button>
+        </form>
+    <!-- User Table -->
+    <div class="mt-5">
+        <h4 class="text-secondary mb-3">Registered Users</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Password</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">1</th>
+                        <td>Michael Brown</td>
+                        <td>michael.brown@example.com</td>
+                        <td>••••••••</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">2</th>
+                        <td>Emily Clark</td>
+                        <td>emily.clark@example.com</td>
+                        <td>••••••••</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+        <script>
+        // Bootstrap validation
+        (function () {
+            'use strict';
+            var form = document.getElementById('registerForm');
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        })();
+        </script>
+    </div>
+
+</body>
+</html>
